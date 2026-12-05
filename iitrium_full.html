@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f3ed">
+<title>IITRIUM — Bộ công cụ tiện ích</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --paper:#f4f3ed;--ink:#252a28;--muted:#737a72;
+  --green:#78937c;--green-dark:#405c48;--lavender:#b9afd1;
+  --line:rgba(47,58,49,.14);--glass:rgba(255,255,255,.7);
+  --shadow:0 18px 50px rgba(54,64,53,.1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.75 "Manrope","DM Sans",sans-serif;overflow-x:hidden}
+body::before{
+  content:"";position:fixed;z-index:-3;inset:-30%;
+  background:radial-gradient(ellipse at 15% 18%,rgba(158,187,157,.32),transparent 34%),
+  radial-gradient(ellipse at 80% 26%,rgba(185,175,209,.35),transparent 32%),
+  radial-gradient(ellipse at 62% 85%,rgba(214,204,168,.24),transparent 34%);
+  animation:colorFlow 18s ease-in-out infinite alternate
+}
+@keyframes colorFlow{to{transform:translate3d(3%,-2%,0) rotate(4deg) scale(1.08);filter:hue-rotate(35deg)}}
+button,input,select{font:inherit}
+button{cursor:pointer}
+h1,h2,h3,.brand{font-family:"Manrope","DM Sans",sans-serif}
+h1,h2{letter-spacing:-.055em}
+p{color:var(--muted);line-height:1.85;margin-top:7px}
+.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+nav{
+  position:sticky;top:12px;z-index:10;margin:12px auto 0;width:min(1160px,calc(100% - 28px));
+  padding:10px;display:flex;gap:6px;align-items:center;justify-content:space-between;
+  border:1px solid rgba(255,255,255,.8);border-radius:20px;background:rgba(248,248,242,.8);
+  backdrop-filter:blur(18px);box-shadow:0 8px 32px rgba(30,40,30,.08)
+}
+.brand{font-weight:900;letter-spacing:.19em;padding:0 12px;color:var(--green-dark)}
+.navlinks{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.navlinks button,.btn{border:1px solid transparent;color:var(--ink);background:transparent;border-radius:12px;padding:9px 13px;transition:.22s}
+.navlinks button:hover,.navlinks button.active{background:#e6eadf;color:var(--green-dark)}
+.btn{background:var(--green-dark);color:white;padding:10px 15px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #405c4830}
+.btn.secondary{color:var(--green-dark);background:#e8ece3}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center;padding:70px 0}
+.eyebrow{color:var(--green-dark);text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:800}
+h1{font-size:clamp(48px,8vw,92px);line-height:.98;margin:15px 0 22px}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:0 0 12px}
+h3{margin:0 0 8px;line-height:1.35}
+.hero p{max-width:650px;font-size:18px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.mock{position:relative;padding:14px;border-radius:25px;background:#ffffff85;border:1px solid white;box-shadow:var(--shadow);transform:rotate(2deg);backdrop-filter:blur(16px);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-1deg) translateY(-10px)}}
+.mockbar{display:flex;gap:6px;padding:8px 4px 14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#c5c9bd}
+.mockinside{min-height:290px;border-radius:17px;padding:24px;background:#f7f7f1}
+.mockinside strong{display:block;font-size:24px;margin:20px 0 6px}
+.preview{padding:13px;margin-top:16px;background:white;border:1px solid var(--line);border-radius:12px;color:var(--green-dark)}
+.floaty{position:absolute;z-index:-1;width:58px;height:58px;border:1px solid #78937c66;border-radius:16px;animation:float 7s infinite}
+.floaty.one{right:-25px;top:30px;transform:rotate(24deg)}
+.floaty.two{left:-26px;bottom:25px;border-radius:50%;animation-delay:-3s}
+section.page{display:none;padding:72px 0 100px;min-height:75vh}
+section.page.active{display:block}
+.sectionhead{margin-bottom:28px;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:20px;border:1px solid #ffffffdc;border-radius:20px;background:var(--glass);box-shadow:0 10px 30px #323c320e;backdrop-filter:blur(12px);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #3640351f}
+.card p{margin:7px 0 0}
+.toolsbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{min-width:0;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#ffffffd1;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.toolsbar input{flex:1;min-width:190px}
+.tool-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tool{padding:14px;border:1px solid var(--line);background:#ffffffbd;border-radius:15px;transition:.25s}
+.tool:hover{transform:translateY(-3px);box-shadow:0 12px 28px #36403517}
+.tooltop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.toolname{font-size:13px;font-weight:750;color:var(--green-dark)}
+.tooloutput{margin-top:8px;min-height:44px;padding:9px 10px;border-radius:10px;background:#eef0e9;overflow-wrap:anywhere;cursor:pointer}
+.pager{display:flex;justify-content:center;gap:10px;align-items:center;margin:22px 0}
+.mini{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.result{margin-top:10px;padding:12px;background:#eef0e9;border-radius:12px;overflow-wrap:anywhere}
+.price{font-size:27px;font-weight:850;color:var(--green-dark);margin:14px 0}
+.badge{display:inline-block;padding:4px 9px;border-radius:99px;background:#e7ece4;color:var(--green-dark);font-size:12px}
+.notice{padding:12px 14px;border-radius:12px;background:#f2eee1;color:#756b4d;margin-top:12px}
+.symbols{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin-top:18px}
+.symbol{min-height:54px;display:grid;place-items:center;border-radius:12px;background:#ffffffc4;border:1px solid var(--line);font-size:23px;cursor:pointer;transition:.22s}
+.symbol:hover{transform:translateY(-4px) rotate(-2deg);background:#e8ece3;box-shadow:0 10px 20px #3640351f}
+.app-download-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px;background:radial-gradient(circle at 90% 15%,#b9afd147,transparent 35%),#ffffffb8}
+.reveal{opacity:0;transform:translateY(34px) scale(.985);filter:blur(4px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),filter .6s ease;will-change:opacity,transform,filter}
+.reveal[data-direction="up"]{transform:translateY(-34px) scale(.985)}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+#home h1{animation:titleIn .9s cubic-bezier(.2,.7,.2,1) both}
+#home .hero p{animation:titleIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes titleIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+footer{padding:30px 0 55px;color:var(--muted);border-top:1px solid var(--line);text-align:center}
+
+/* Chỉ khu vực Text Tools dùng font riêng */
+#text,#text input,#text select,#text button,#text .tool,#text .tooloutput{font-family:"DM Sans",sans-serif}
+#text .font-studio{margin-top:22px;padding:24px;border:1px solid #ffffffdc;border-radius:22px;background:linear-gradient(135deg,#ffffffd9,#e8ece3c9,#e9e4f1b8);box-shadow:0 12px 35px #36403512;backdrop-filter:blur(16px)}
+#text .font-studio h3{color:var(--green-dark);font-size:21px}
+#text .font-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
+#text .font-option{border:1px solid var(--line);border-radius:14px;padding:12px;background:#ffffffbd;text-align:left;transition:.22s;min-width:0;display:flex;flex-direction:column;gap:8px}
+#text .font-option:hover,#text .font-option.selected{background:#e8ece3;border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 20px #36403512}
+#text .font-option strong{display:block;color:var(--green-dark);font-size:12px}
+#text .font-option .font-sample{display:block;overflow-wrap:anywhere;min-height:28px;font-size:17px;line-height:1.5}
+#text .font-option .font-option-actions{display:flex;gap:6px;align-items:center}
+#text .font-option .font-option-actions button{font-size:11px;padding:6px 8px}
+#text .font-preview{min-height:90px;padding:18px;margin-top:14px;border:1px solid var(--line);border-radius:15px;background:#ffffffd9;font-size:25px;overflow-wrap:anywhere;cursor:pointer;transition:.25s}
+#text .font-preview:hover{background:#eef0e9;transform:translateY(-2px)}
+#text .font-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+#text .font-toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+#text .font-note{font-size:12px;margin:10px 0 0}
+#text .font-count{font-size:12px;color:var(--muted)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px}.mock{max-width:600px;width:100%;margin:0 auto}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+  nav{align-items:flex-start;flex-direction:column}.navlinks{justify-content:flex-start}
+  .navlinks button{padding:7px 9px;font-size:13px}
+  .grid,.tool-list{grid-template-columns:1fr}.symbols{grid-template-columns:repeat(6,1fr)}
+  .hero{min-height:auto;padding:60px 0}.app-download-card{align-items:flex-start;flex-direction:column}
+  #text .font-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #text .font-option{padding:10px}
+  #text .font-option .font-option-actions{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Bộ đếm khách truy cập IITRIUM */
+.visitor-counter{margin:34px auto 22px;padding:22px 26px;max-width:1160px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #ffffffdf;border-radius:22px;background:rgba(255,255,255,.68);backdrop-filter:blur(14px);box-shadow:0 12px 34px #36403512}
+.visitor-left{display:flex;align-items:center;gap:14px}
+.visitor-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#e6eadf;color:var(--green-dark);font-size:23px}
+.visitor-label{font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.visitor-number{font-size:clamp(25px,4vw,36px);font-weight:900;line-height:1.15;letter-spacing:-.05em;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.visitor-status{font-size:12px;color:var(--muted);margin-top:3px}
+@media(max-width:600px){.visitor-counter{padding:17px;align-items:flex-start}.visitor-icon{width:42px;height:42px}.visitor-number{font-size:28px}}
+
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">IITRIUM</div>
+  <div class="navlinks">
+    <button class="active" data-page="home">Home</button>
+    <button data-page="about">Giới thiệu</button>
+    <button data-page="text">Text Tools</button>
+    <button data-page="time">Time Tools</button>
+    <button data-page="symbols">Symbols</button>
+  </div>
+</nav>
+
+<main class="wrap">
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="reveal">
+      <div class="eyebrow">A little studio for everyday utilities</div>
+      <h1>Tools for<br><span style="color:var(--green)">your flow.</span></h1>
+      <p>IITRIUM tập hợp các tiện ích xử lý chữ, thời gian và ký tự đặc biệt trong một không gian gọn gàng, dễ dùng. Chọn công cụ, tạo kết quả và nhấn để sao chép.</p>
+      <div class="hero-actions">
+        <button class="btn" data-goto="text">Khám phá Text Tools</button>
+        <button class="btn secondary" data-goto="about">Tìm hiểu IITRIUM</button>
+      </div>
+    </div>
+    <div class="mock reveal">
+      <div class="floaty one"></div><div class="floaty two"></div>
+      <div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+      <div class="mockinside">
+        <span class="badge">TEXT STUDIO · READY</span>
+        <strong>Make words<br>feel different.</strong>
+        <p>Biến đổi văn bản, đếm ký tự và sao chép nhanh.</p>
+        <div class="preview">✦ 𝓎𝑜𝓊𝓇 𝓉𝑒𝓍𝑡, 𝓎𝑜𝓊𝑟 𝑠𝑡𝑦𝑙𝑒</div>
+        <div class="preview">◷ 12:45:08 · Time tools</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="card reveal"><h3>500 kiểu biến đổi chữ</h3><p>Nhiều phong cách chữ và khung trang trí để thử nghiệm nhanh.</p></article>
+    <article class="card reveal"><h3>Công cụ thời gian</h3><p>Đồng hồ, bấm giờ, đếm ngược và các phép tính ngày tháng.</p></article>
+    <article class="card reveal"><h3>Thư viện ký tự</h3><p>Tìm ký tự, xem mã Unicode và nhấn vào để sao chép.</p></article>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <div class="sectionhead reveal">
+    <div class="eyebrow">About IITRIUM</div>
+    <h2>Một góc nhỏ cho những việc bạn làm mỗi ngày.</h2>
+    <p>IITRIUM được tạo ra như một bộ công cụ tiện ích đa năng, nơi những thao tác nhỏ thường ngày được gom lại trong một không gian sáng sủa, dễ hiểu và thân thiện. Thay vì phải mở nhiều trang cho những tác vụ đơn giản, bạn có thể xử lý văn bản, tra cứu ký tự và tính toán thời gian ngay trong cùng một nơi.</p>
+  </div>
+  <div class="card reveal">
+    <h3>Được thiết kế để đơn giản hóa thao tác</h3>
+    <p>Text Tools giúp bạn thử nhiều cách trình bày văn bản, chuyển chữ thành kiểu trang trí, tạo mini caps, xem số ký tự và số từ. Kết quả hiển thị trực tiếp để bạn tiện xem trước. Nhấn vào kết quả hoặc nút sao chép để lấy nội dung nhanh chóng.</p>
+    <p>Time Tools tập hợp những chức năng hữu ích như đồng hồ trực tiếp, stopwatch, bộ đếm ngược, tính khoảng cách giữa hai ngày, cộng hoặc trừ ngày, tính tuổi, chuyển đổi giây và đếm ngược tới một mốc thời gian.</p>
+    <p>Symbol Library dành cho lúc bạn cần tìm một ký tự đặc biệt, biểu tượng trang trí hoặc ký tự theo mã Unicode. Thư viện hỗ trợ tìm kiếm, lọc theo nhóm và chia kết quả thành nhiều trang để việc duyệt ký tự dễ dàng hơn.</p>
+    <p>Giao diện IITRIUM kết hợp bảng màu giấy và mực với các sắc xanh dịu và lavender. Thẻ kính mờ, hình khối chuyển động nhẹ và hiệu ứng xuất hiện khi cuộn tạo cảm giác hiện đại nhưng vẫn ưu tiên khả năng đọc. Bố cục tự điều chỉnh cho máy tính, máy tính bảng và điện thoại.</p>
+    <p>Phiên bản hiện tại là bản demo chạy trực tiếp trong trình duyệt. Các tính năng xử lý văn bản, sao chép, tìm kiếm và tính toán hoạt động ngay trên trang. Premium, nạp thẻ và tải ứng dụng hiện chỉ là phần giới thiệu, chưa kết nối dịch vụ thật.</p>
+    <h3 style="margin-top:24px">Hướng phát triển</h3>
+    <p>IITRIUM hướng tới trải nghiệm ngày càng đầy đủ: công cụ được tổ chức rõ ràng hơn, thao tác trên di động thuận tiện hơn và các tiện ích được mở rộng theo nhu cầu. Các khu vực Premium, nạp thẻ và tải ứng dụng được giới thiệu để người dùng biết những tính năng đang được chuẩn bị. Khi chưa mở, trang sẽ hiển thị trạng thái rõ ràng thay vì giả lập giao dịch hay tải xuống.</p>
+  </div>
+  <div class="sectionhead reveal" style="margin-top:48px"><div class="eyebrow">Features</div><h2>Các điểm nổi bật</h2></div>
+  <div class="grid">
+    <article class="card reveal"><h3>✨ Xử lý văn bản</h3><p>Nhiều kiểu biến đổi, khung trang trí, mini caps và thống kê chữ.</p></article>
+    <article class="card reveal"><h3>◷ Tính toán thời gian</h3><p>Các tiện ích thời gian phổ biến được sắp xếp trong cùng một khu vực.</p></article>
+    <article class="card reveal"><h3>⌘ Sao chép nhanh</h3><p>Nhấn vào kết quả hoặc ký tự để sao chép.</p></article>
+    <article class="card reveal"><h3>⌕ Tìm kiếm</h3><p>Lọc công cụ và ký tự theo từ khóa hoặc mã Unicode.</p></article>
+    <article class="card reveal"><h3>▦ Phân trang</h3><p>Chia danh sách dài thành các trang nhỏ, dễ duyệt.</p></article>
+    <article class="card reveal"><h3>◌ Responsive</h3><p>Bố cục linh hoạt cho máy tính, tablet và điện thoại.</p></article>
+  </div>
+  <div class="sectionhead reveal" style="margin-top:48px"><div class="eyebrow">Premium</div><h2>Nâng cấp trải nghiệm</h2><p>Các gói Premium dưới đây chỉ là minh họa giao diện. Thanh toán chưa được kết nối.</p></div>
+  <div class="grid">
+    <article class="card reveal"><span class="badge">1 THÁNG</span><div class="price">20.000đ</div><p>Gói thành viên theo tháng. Tính năng đăng ký chưa mở.</p><button class="btn secondary" onclick="toast('Tính năng này chưa được mở')">Sắp mở</button></article>
+    <article class="card reveal"><span class="badge">TRỌN ĐỜI</span><div class="price">200.000đ</div><p>Gói thành viên trọn đời. Chưa có hệ thống thanh toán.</p><button class="btn secondary" onclick="toast('Tính năng này chưa được mở')">Sắp mở</button></article>
+    <article class="card reveal"><span class="badge">NẠP THẺ</span><div class="price">Chưa mở</div><p>Khu vực nạp thẻ đang được chuẩn bị. Hiện chưa thể thực hiện giao dịch.</p><button class="btn secondary" disabled>Cổng nạp chưa mở</button><div class="notice">Đây chỉ là giao diện demo. Không nhập hoặc gửi thông tin thẻ tại đây.</div></article>
+  </div>
+  <div class="sectionhead reveal" style="margin-top:56px"><div class="eyebrow">IITRIUM App</div><h2>Mang IITRIUM theo bên mình.</h2><p>Ứng dụng IITRIUM đang được chuẩn bị để bạn có thể truy cập các công cụ thuận tiện hơn trên điện thoại. Tính năng tải ứng dụng hiện chưa mở.</p></div>
+  <div class="card reveal app-download-card">
+    <div><span class="badge">ĐANG PHÁT TRIỂN</span><h3 style="margin-top:14px">Ứng dụng IITRIUM</h3><p>Bản tải xuống chưa sẵn sàng. Thông tin tải ứng dụng sẽ được cập nhật khi phát hành.</p></div>
+    <button class="btn secondary" disabled aria-disabled="true">Tải ứng dụng — Chưa mở</button>
+  </div>
+</section>
+
+<section class="page" id="text">
+  <div class="sectionhead reveal"><div class="eyebrow">Text tools</div><h2>Biến đổi văn bản</h2><p>Nhập văn bản để xem kết quả. Nhấn vào kết quả để sao chép.</p></div>
+  <div class="card reveal">
+    <input id="textInput" placeholder="Nhập nội dung của bạn..." style="width:100%">
+    <div class="row" style="margin-top:10px"><span id="stats" class="mini">0 ký tự · 0 từ</span><button class="btn secondary" id="miniButton">Mini caps</button></div>
+    <div class="result" id="miniResult">ᴀ ᴍɪɴɪ ᴄᴀᴘs preview</div>
+  </div>
+
+  <div class="font-studio reveal">
+    <span class="badge">IITRIUM FONT STUDIO</span>
+    <h3 style="margin-top:12px">Font chữ của bạn</h3>
+    <p>Chọn phong cách chữ và tạo văn bản độc đáo. Font Studio chỉ ảnh hưởng đến nội dung trong Text Tools.</p>
+    <div class="font-toolbar">
+      <span class="font-count" id="fontCount">100 kiểu chữ · Chọn một kiểu để xem trước</span>
+      <input id="fontSearch" type="search" placeholder="Tìm kiểu font..." style="max-width:240px">
+    </div>
+    <div class="font-style-grid" id="fontStyleGrid"></div>
+    <div class="font-preview" id="fontPreview">Your text will appear here...</div>
+    <div class="font-actions">
+      <button class="btn" id="fontCopy">Sao chép font</button>
+      <button class="btn secondary" id="fontDownload">Tải văn bản .txt</button>
+      <button class="btn secondary" id="fontReset">Đặt lại</button>
+    </div>
+    <p class="font-note">Mỗi kiểu có nút tải riêng để lưu nội dung đã chuyển thành file .txt. Đây là kiểu chữ Unicode dùng trong văn bản, không phải file font .ttf cài đặt cho máy. Dấu tiếng Việt, số và ký tự đặc biệt được giữ nguyên khi Unicode không có ký tự tương ứng.</p>
+  </div>
+
+  <div class="toolsbar reveal"><input id="toolSearch" placeholder="Tìm công cụ..."><select id="toolPageSize"><option>20</option><option>50</option><option>100</option></select></div>
+  <div class="tool-list" id="toolList"></div>
+  <div class="pager"><button class="btn secondary" id="toolPrev">Trước</button><span id="toolPageLabel" class="mini"></span><button class="btn secondary" id="toolNext">Tiếp</button></div>
+</section>
+
+<section class="page" id="time">
+  <div class="sectionhead reveal"><div class="eyebrow">Time tools</div><h2>Thời gian của bạn</h2><p>Đồng hồ cập nhật trực tiếp. Bộ đếm chạy khi trang đang mở.</p></div>
+  <div class="grid">
+    <article class="card reveal"><h3>Đồng hồ trực tiếp</h3><div class="price" id="clock">--:--:--</div><div id="today" class="mini"></div></article>
+    <article class="card reveal"><h3>Stopwatch</h3><div class="price" id="watch">00:00.0</div><div class="row"><button class="btn" id="watchStart">Bắt đầu</button><button class="btn secondary" id="watchReset">Đặt lại</button></div></article>
+    <article class="card reveal"><h3>Đếm ngược</h3><div class="row"><input id="timerMin" type="number" min="0" placeholder="Phút"><input id="timerSec" type="number" min="0" max="59" placeholder="Giây"></div><div class="result" id="timerDisplay">00:00</div><div class="row"><button class="btn" id="timerStart">Bắt đầu</button><button class="btn secondary" id="timerReset">Đặt lại</button></div></article>
+    <article class="card reveal"><h3>Khoảng cách giữa hai ngày</h3><div class="row"><input id="diffA" type="date"><input id="diffB" type="date"></div><button class="btn" onclick="dateDiff()">Tính</button><div class="result" id="diffResult">Chọn hai ngày.</div></article>
+    <article class="card reveal"><h3>Cộng / trừ ngày</h3><div class="row"><input id="addDateInput" type="date"><input id="addDays" type="number" placeholder="Số ngày (+/-)"></div><button class="btn" onclick="addDate()">Tính ngày</button><div class="result" id="addResult">Kết quả sẽ hiện ở đây.</div></article>
+    <article class="card reveal"><h3>Tính tuổi</h3><input id="birthDate" type="date"><button class="btn" onclick="ageCalc()">Tính tuổi</button><div class="result" id="ageResult">Chọn ngày sinh.</div></article>
+    <article class="card reveal"><h3>Chuyển đổi giây</h3><input id="secondsInput" type="number" min="0" placeholder="Nhập số giây"><button class="btn" onclick="convertSeconds()">Chuyển đổi</button><div class="result" id="secondsResult">Kết quả sẽ hiện ở đây.</div></article>
+    <article class="card reveal"><h3>Đếm ngược tới ngày</h3><input id="targetDate" type="date"><button class="btn" onclick="targetCountdown()">Tính</button><div class="result" id="targetResult">Chọn ngày mục tiêu.</div></article>
+  </div>
+</section>
+
+<section class="page" id="symbols">
+  <div class="sectionhead reveal"><div class="eyebrow">Symbol library</div><h2>Tìm ký tự của bạn</h2><p>Thư viện tạo tối đa 10.000 ký tự từ các vùng Unicode phổ biến. Nhấn vào ô để sao chép.</p></div>
+  <div class="toolsbar reveal">
+    <input id="symbolSearch" placeholder="Tìm ký tự hoặc mã Unicode, ví dụ: 2605">
+    <select id="symbolCategory">
+      <option value="all">Tất cả danh mục</option><option value="letters">Chữ cái</option>
+      <option value="numbers">Số</option><option value="punctuation">Dấu câu</option>
+      <option value="symbols">Biểu tượng</option><option value="emoji">Emoji</option>
+    </select>
+  </div>
+  <div id="symbolGrid" class="symbols"></div>
+  <div class="pager"><button class="btn secondary" id="symbolPrev">Trước</button><span id="symbolPageLabel" class="mini"></span><button class="btn secondary" id="symbolNext">Tiếp</button></div>
+</section>
+</main>
+<section class="visitor-counter wrap reveal" aria-label="Thống kê khách truy cập">
+  <div class="visitor-left">
+    <div class="visitor-icon" aria-hidden="true">♙</div>
+    <div>
+      <div class="visitor-label">IITRIUM COMMUNITY</div>
+      <div class="visitor-number"><span id="visitorCount">—</span> khách hàng</div>
+      <div class="visitor-status" id="visitorStatus">Đang kết nối bộ đếm...</div>
+    </div>
+  </div>
+  <div class="visitor-label">THANK YOU FOR VISITING ✦</div>
+</section>
+<footer class="wrap">IITRIUM · Một bộ công cụ nhỏ cho những việc thường ngày.</footer>
+
+<script>
+
+/* Bộ đếm khách truy cập qua Cloudflare Worker + D1.
+   Thay URL bên dưới bằng URL Worker sau khi deploy, ví dụ:
+   https://iitrium-counter.<ten-tai-khoan>.workers.dev/api/visitors
+*/
+const VISITOR_API_URL = "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev/api/visitors";
+async function loadVisitorCount(){
+  const countEl=document.getElementById("visitorCount");
+  const statusEl=document.getElementById("visitorStatus");
+  if(!countEl||!statusEl)return;
+  if(VISITOR_API_URL.includes("YOUR-WORKER")){
+    countEl.textContent="—";
+    statusEl.textContent="Cần cấu hình URL Cloudflare Worker.";
+    return;
+  }
+  try{
+    const response=await fetch(VISITOR_API_URL,{method:"GET",cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const data=await response.json();
+    if(typeof data.total!=="number")throw new Error("Invalid counter response");
+    countEl.textContent=new Intl.NumberFormat("vi-VN").format(data.total);
+    statusEl.textContent="Số khách truy cập duy nhất · cập nhật trực tiếp";
+  }catch(error){
+    countEl.textContent="—";
+    statusEl.textContent="Chưa lấy được số liệu. Kiểm tra cấu hình Worker.";
+    console.error("IITRIUM visitor counter:",error);
+  }
+}
+
+/* Điều hướng */
+function showPage(id){
+  const target=document.getElementById(id);
+  if(!target||!target.classList.contains("page"))return;
+  document.querySelectorAll("section.page").forEach(s=>s.classList.toggle("active",s===target));
+  document.querySelectorAll(".navlinks button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  requestAnimationFrame(updateReveals);
+}
+document.querySelectorAll(".navlinks button[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+
+let lastScrollY=window.scrollY;
+let scrollDirection="down";
+function updateReveals(){
+  const currentY=window.scrollY;
+  if(currentY<lastScrollY)scrollDirection="up";
+  else if(currentY>lastScrollY)scrollDirection="down";
+  lastScrollY=currentY;
+  const page=document.querySelector("section.page.active");if(!page)return;
+  page.querySelectorAll(".reveal").forEach(el=>{
+    const r=el.getBoundingClientRect();
+    const inView=r.top<innerHeight*.88&&r.bottom>innerHeight*.08;
+    el.dataset.direction=scrollDirection;
+    el.classList.toggle("visible",inView);
+  });
+}
+addEventListener("scroll",updateReveals,{passive:true});
+addEventListener("resize",updateReveals);
+addEventListener("load",()=>requestAnimationFrame(updateReveals));
+
+function toast(message){
+  let box=document.getElementById("toast");
+  if(!box){
+    box=document.createElement("div");box.id="toast";
+    box.style.cssText="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:#26362a;color:white;z-index:99;transition:opacity .2s;box-shadow:0 8px 25px #0002";
+    document.body.appendChild(box);
+  }
+  box.textContent=message;box.style.opacity="1";
+  clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>box.style.opacity="0",1400);
+}
+async function copyText(value){
+  try{await navigator.clipboard.writeText(value)}
+  catch{
+    const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";
+    document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();
+  }
+  toast("Đã sao chép");
+}
+
+/* Mini caps */
+const textInput=document.getElementById("textInput");
+const miniMap={a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ғ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"s",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};
+function toMiniCaps(value){return [...value].map(c=>miniMap[c.toLowerCase()]||c).join("")}
+function miniCaps(){document.getElementById("miniResult").textContent=toMiniCaps(textInput.value)}
+document.getElementById("miniButton").onclick=miniCaps;
+document.getElementById("miniResult").onclick=e=>copyText(e.currentTarget.textContent);
+
+/* Font Studio: 10 bảng chữ Unicode × 10 biến thể trình bày = 100 kiểu */
+const fontBases=[
+  {name:"Bold",upper:0x1D400,lower:0x1D41A},
+  {name:"Italic",upper:0x1D434,lower:0x1D44E},
+  {name:"Bold Italic",upper:0x1D468,lower:0x1D482},
+  {name:"Sans Serif",upper:0x1D5A0,lower:0x1D5BA},
+  {name:"Sans Bold",upper:0x1D5D4,lower:0x1D5EE},
+  {name:"Sans Italic",upper:0x1D608,lower:0x1D622},
+  {name:"Sans Bold Italic",upper:0x1D63C,lower:0x1D656},
+  {name:"Monospace",upper:0x1D670,lower:0x1D68A},
+  {name:"Double Struck",upper:0x1D538,lower:0x1D552},
+  {name:"Fraktur",upper:0x1D504,lower:0x1D51E}
+];
+const fontExceptions={
+  "1D400":{67:0x2102,72:0x210D,78:0x2115,80:0x2119,81:0x211A,82:0x211D,90:0x2124},
+  "1D434":{104:0x210E},
+  "1D538":{67:0x2102,72:0x210D,78:0x2115,80:0x2119,81:0x211A,82:0x211D,90:0x2124},
+  "1D504":{67:0x212D,72:0x210C,73:0x2111,82:0x211C,90:0x2128}
+};
+function baseFont(value,base){
+  return [...value].map(ch=>{
+    const cp=ch.codePointAt(0),exceptions=fontExceptions[base.upper.toString(16).toUpperCase()];
+    if(cp>=65&&cp<=90)return String.fromCodePoint(exceptions?.[cp]||base.upper+cp-65);
+    if(cp>=97&&cp<=122)return String.fromCodePoint(exceptions?.[cp]||base.lower+cp-97);
+    return ch;
+  }).join("");
+}
+const fontVariants=[
+  {name:"Nguyên bản",apply:x=>x},
+  {name:"Giãn cách",apply:x=>[...x].join(" ")},
+  {name:"Chấm giữa",apply:x=>[...x].join(" · ")},
+  {name:"Khung vuông",apply:x=>"【 "+x+" 】"},
+  {name:"Ngoặc tròn",apply:x=>"〔 "+x+" 〕"},
+  {name:"Ngôi sao",apply:x=>"✦ "+x+" ✦"},
+  {name:"Trái tim",apply:x=>"♡ "+x+" ♡"},
+  {name:"Dấu gạch",apply:x=>"— "+x+" —"},
+  {name:"Dấu chấm",apply:x=>"｡･ "+x+" ･｡"},
+  {name:"Dấu lượn",apply:x=>"༺ "+x+" ༻"}
+];
+const fontStyles=[];
+fontBases.forEach(base=>fontVariants.forEach(variant=>{
+  fontStyles.push({
+    name:base.name+" · "+variant.name,
+    convert:value=>variant.apply(baseFont(value,base))
+  });
+}));
+let selectedFont=0;
+function currentFontText(index=selectedFont){
+  const source=textInput.value||"Your text will appear here...";
+  return fontStyles[index].convert(source);
+}
+function downloadFontText(index=selectedFont){
+  const font=fontStyles[index],content=font.convert(textInput.value||"Your text will appear here...");
+  const blob=new Blob(["\\uFEFF"+content],{type:"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;
+  a.download="iitrium-"+font.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".txt";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast("Đã tải file văn bản");
+}
+function renderFontStudio(){
+  const grid=document.getElementById("fontStyleGrid");
+  const query=(document.getElementById("fontSearch")?.value||"").trim().toLowerCase();
+  grid.innerHTML="";
+  fontStyles.forEach((font,index)=>{
+    if(query&&!font.name.toLowerCase().includes(query))return;
+    const button=document.createElement("button");button.type="button";
+    button.className="font-option"+(index===selectedFont?" selected":"");
+    const title=document.createElement("strong");title.textContent=(index+1)+". "+font.name;
+    const sample=document.createElement("span");sample.className="font-sample";
+    sample.textContent=font.convert(textInput.value||"IITRIUM");
+    const actions=document.createElement("span");actions.className="font-option-actions";
+    const choose=document.createElement("button");choose.type="button";choose.className="btn secondary";choose.textContent="Dùng font";
+    const download=document.createElement("button");download.type="button";download.className="btn secondary";download.textContent="Tải .txt";
+    choose.onclick=e=>{e.stopPropagation();selectedFont=index;renderFontStudio()};
+    download.onclick=e=>{e.stopPropagation();downloadFontText(index)};
+    actions.append(choose,download);
+    button.append(title,sample,actions);
+    button.onclick=()=>{selectedFont=index;renderFontStudio()};
+    grid.appendChild(button);
+  });
+  document.getElementById("fontCount").textContent="100 kiểu chữ · Đang hiển thị "+grid.children.length+" kiểu";
+  document.getElementById("fontPreview").textContent=currentFontText();
+}
+document.getElementById("fontSearch").addEventListener("input",renderFontStudio);
+document.getElementById("fontCopy").onclick=()=>copyText(document.getElementById("fontPreview").textContent);
+document.getElementById("fontDownload").onclick=()=>downloadFontText();
+document.getElementById("fontPreview").onclick=e=>copyText(e.currentTarget.textContent);
+document.getElementById("fontReset").onclick=()=>{selectedFont=0;document.getElementById("fontSearch").value="";renderFontStudio();toast("Đã đặt lại font")};
+renderFontStudio();
+
+/* 50 phép biến đổi × 10 khung = 500 công cụ */
+const frames=["✦ {x} ✦","『 {x} 』","꧁ {x} ꧂","•° {x} °•","༺ {x} ༻","♡ {x} ♡","【 {x} 】","➤ {x} ◀","★彡 {x} 彡★","｡･:* {x} *:･｡"];
+const transforms=[
+["IN HOA",x=>x.toUpperCase()],["viết thường",x=>x.toLowerCase()],
+["Viết Hoa Từ",x=>x.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())],
+["Đảo hoa/thường",x=>[...x].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join("")],
+["Đảo ngược",x=>[...x].reverse().join("")],["Gạch dưới",x=>[...x].join("_")],
+["Có dấu cách",x=>[...x].join(" ")],["Chấm giữa",x=>[...x].join("·")],
+["Chữ rộng",x=>[...x].join(" ")],["Dạng ngoặc",x=>[...x].map(c=>`(${c})`).join("")],
+["In hoa + đảo",x=>[...x.toUpperCase()].reverse().join("")],["Thêm chấm",x=>[...x].join(".")],
+["Gạch ngang",x=>[...x].join("-")],["Dấu sao",x=>[...x].join("*")],
+["Dấu cộng",x=>[...x].join("+")],["Chữ lặp",x=>[...x].map(c=>c+c).join("")],
+["In hoa chữ đầu",x=>x?x[0].toUpperCase()+x.slice(1):x],["Đảo từ",x=>x.split(/\s+/).reverse().join(" ")],
+["Bỏ khoảng trắng",x=>x.replace(/\s/g,"")],["Gạch chéo",x=>[...x].join("/")],
+["Ngoặc vuông",x=>[...x].map(c=>`[${c}]`).join("")],["Ngoặc nhọn",x=>[...x].map(c=>`{${c}}`).join("")],
+["Dấu hai chấm",x=>[...x].join(":")],["Dấu ngã",x=>[...x].join("~")],
+["Dấu bằng",x=>[...x].join("=")],["Dấu chấm than",x=>[...x].join("!")],
+["Dấu hỏi",x=>[...x].join("?")],["Ngăn cách bằng |",x=>[...x].join("|")],
+["Ngăn cách bằng &",x=>[...x].join("&")],["Ngăn cách bằng #",x=>[...x].join("#")],
+["Ngăn cách bằng @",x=>[...x].join("@")],["Chữ nhỏ",toMiniCaps],
+["Chữ nhỏ + hoa",x=>toMiniCaps(x.toUpperCase())],["Viết thường + đảo",x=>[...x.toLowerCase()].reverse().join("")],
+["Thêm dấu chấm đầu",x=>"· "+x],["Thêm dấu chấm cuối",x=>x+" ·"],
+["Thêm sao đầu cuối",x=>"★ "+x+" ★"],["Thêm tim",x=>"♡ "+x+" ♡"],
+["Thêm mũi tên",x=>"➜ "+x+" ➜"],["Thêm gạch",x=>"— "+x+" —"],
+["Thêm ngoặc",x=>"〈 "+x+" 〉"],["Thêm khung",x=>"〔 "+x+" 〕"],
+["Thêm ngoặc kép",x=>`“${x}”`],["Thêm dấu nháy",x=>`'${x}'`],
+["Thêm dấu cộng đầu cuối",x=>"+ "+x+" +"],["Thêm dấu x",x=>"× "+x+" ×"],
+["Viết hoa + chấm",x=>[...x.toUpperCase()].join(".")],["Viết thường + chấm",x=>[...x.toLowerCase()].join(".")],
+["Khoảng trắng kép",x=>[...x].join("  ")],["Dấu gạch dọc kép",x=>[...x].join(" || ")],
+["Dấu chấm giữa kép",x=>[...x].join(" • ")]
+];
+const tools=[];
+transforms.forEach(([name,fn])=>frames.forEach((frame,i)=>tools.push({name:`${name} · Khung ${i+1}`,run:x=>frame.replace("{x}",fn(x))})));
+let toolPage=0;
+function renderTools(){
+  const query=document.getElementById("toolSearch").value.toLowerCase();
+  const list=tools.filter(t=>t.name.toLowerCase().includes(query));
+  const size=Number(document.getElementById("toolPageSize").value);
+  const total=Math.max(1,Math.ceil(list.length/size));toolPage=Math.min(toolPage,total-1);
+  const container=document.getElementById("toolList");container.innerHTML="";
+  list.slice(toolPage*size,(toolPage+1)*size).forEach(tool=>{
+    const card=document.createElement("div");card.className="tool";
+    const top=document.createElement("div");top.className="tooltop";
+    const name=document.createElement("span");name.className="toolname";name.textContent=tool.name;
+    const button=document.createElement("button");button.className="btn secondary";button.textContent="Sao chép";
+    const output=document.createElement("div");output.className="tooloutput";
+    output.textContent=tool.run(textInput.value||"Nhập văn bản của bạn");
+    button.onclick=()=>copyText(output.textContent);output.onclick=()=>copyText(output.textContent);
+    top.append(name,button);card.append(top,output);container.appendChild(card);
+  });
+  document.getElementById("toolPageLabel").textContent=`Trang ${toolPage+1} / ${total} · ${list.length} công cụ`;
+  document.getElementById("toolPrev").disabled=toolPage===0;
+  document.getElementById("toolNext").disabled=toolPage>=total-1;
+}
+document.getElementById("toolSearch").oninput=()=>{toolPage=0;renderTools()};
+document.getElementById("toolPageSize").onchange=()=>{toolPage=0;renderTools()};
+document.getElementById("toolPrev").onclick=()=>{toolPage=Math.max(0,toolPage-1);renderTools()};
+document.getElementById("toolNext").onclick=()=>{toolPage++;renderTools()};
+
+textInput.addEventListener("input",()=>{
+  const value=textInput.value;
+  document.getElementById("stats").textContent=`${value.length} ký tự · ${value.trim()?value.trim().split(/\s+/).length:0} từ`;
+  renderTools();renderFontStudio();
+});
+
+/* Đồng hồ */
+function updateClock(){
+  const now=new Date();
+  document.getElementById("clock").textContent=now.toLocaleTimeString("vi-VN");
+  document.getElementById("today").textContent=now.toLocaleDateString("vi-VN",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+}
+setInterval(updateClock,1000);updateClock();
+
+/* Stopwatch */
+let watchStarted=0,watchElapsed=0,watchInterval=null;
+function displayWatch(){
+  const seconds=(watchElapsed+(watchStarted?Date.now()-watchStarted:0))/1000;
+  document.getElementById("watch").textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(Math.floor(seconds%60)).padStart(2,"0")}.${Math.floor(seconds*10)%10}`;
+}
+document.getElementById("watchStart").onclick=()=>{
+  const button=document.getElementById("watchStart");
+  if(watchStarted){watchElapsed+=Date.now()-watchStarted;watchStarted=0;clearInterval(watchInterval);button.textContent="Tiếp tục"}
+  else{watchStarted=Date.now();watchInterval=setInterval(displayWatch,100);button.textContent="Tạm dừng"}
+};
+document.getElementById("watchReset").onclick=()=>{
+  watchStarted=0;watchElapsed=0;clearInterval(watchInterval);
+  document.getElementById("watchStart").textContent="Bắt đầu";displayWatch();
+};
+
+/* Countdown timer */
+let timerLeft=0,timerInterval=null;
+function displayTimer(){document.getElementById("timerDisplay").textContent=`${String(Math.floor(timerLeft/60)).padStart(2,"0")}:${String(timerLeft%60).padStart(2,"0")}`}
+document.getElementById("timerStart").onclick=()=>{
+  const button=document.getElementById("timerStart");
+  if(timerInterval){clearInterval(timerInterval);timerInterval=null;button.textContent="Tiếp tục";return}
+  if(timerLeft<=0)timerLeft=Math.max(0,(Number(document.getElementById("timerMin").value)||0)*60+(Number(document.getElementById("timerSec").value)||0));
+  if(!timerLeft){toast("Nhập số phút hoặc giây");return}
+  button.textContent="Tạm dừng";
+  timerInterval=setInterval(()=>{
+    timerLeft--;displayTimer();
+    if(timerLeft<=0){clearInterval(timerInterval);timerInterval=null;button.textContent="Bắt đầu";toast("Đếm ngược kết thúc")}
+  },1000);
+};
+document.getElementById("timerReset").onclick=()=>{
+  clearInterval(timerInterval);timerInterval=null;timerLeft=0;displayTimer();document.getElementById("timerStart").textContent="Bắt đầu";
+};
+
+/* Công cụ ngày tháng: parse ngày theo local để tránh lệch múi giờ */
+function parseDateInput(id){
+  const value=document.getElementById(id).value;if(!value)return null;
+  const [y,m,d]=value.split("-").map(Number);return new Date(y,m-1,d);
+}
+function dateDiff(){
+  const a=parseDateInput("diffA"),b=parseDateInput("diffB");
+  if(!a||!b){document.getElementById("diffResult").textContent="Hãy chọn đủ hai ngày.";return}
+  document.getElementById("diffResult").textContent=`${Math.abs(Math.round((b-a)/86400000))} ngày`;
+}
+function addDate(){
+  const date=parseDateInput("addDateInput"),raw=document.getElementById("addDays").value,days=Number(raw);
+  if(!date||raw===""||!Number.isFinite(days)){document.getElementById("addResult").textContent="Hãy nhập ngày và số ngày hợp lệ.";return}
+  date.setDate(date.getDate()+days);document.getElementById("addResult").textContent=date.toLocaleDateString("vi-VN");
+}
+function ageCalc(){
+  const birth=parseDateInput("birthDate"),now=new Date();
+  if(!birth||birth>now){document.getElementById("ageResult").textContent="Hãy chọn ngày sinh hợp lệ.";return}
+  let y=now.getFullYear()-birth.getFullYear(),m=now.getMonth()-birth.getMonth(),d=now.getDate()-birth.getDate();
+  if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  document.getElementById("ageResult").textContent=`${y} năm, ${m} tháng, ${d} ngày`;
+}
+function convertSeconds(){
+  const value=Number(document.getElementById("secondsInput").value);
+  if(document.getElementById("secondsInput").value===""||!Number.isFinite(value)||value<0){document.getElementById("secondsResult").textContent="Nhập số giây hợp lệ.";return}
+  let s=Math.floor(value),d=Math.floor(s/86400);s%=86400;
+  const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  document.getElementById("secondsResult").textContent=`${d} ngày · ${h} giờ · ${m} phút · ${s} giây`;
+}
+function targetCountdown(){
+  const date=parseDateInput("targetDate");
+  if(!date){document.getElementById("targetResult").textContent="Hãy chọn ngày mục tiêu.";return}
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((date-today)/86400000);
+  document.getElementById("targetResult").textContent=days>0?`Còn ${days} ngày.`:days===0?"Ngày mục tiêu là hôm nay.":`Đã qua ${Math.abs(days)} ngày.`;
+}
+
+/* Thư viện ký tự Unicode */
+const symbols=[];
+function addRange(start,end,category){
+  for(let cp=start;cp<=end&&symbols.length<10000;cp++){
+    try{const char=String.fromCodePoint(cp);if(!/\p{C}/u.test(char))symbols.push({char,cp,category})}catch{}
+  }
+}
+addRange(0x0021,0x007E,"punctuation");
+addRange(0x00A1,0x024F,"letters");
+addRange(0x0370,0x052F,"letters");
+addRange(0x2000,0x206F,"punctuation");
+addRange(0x2070,0x20FF,"symbols");
+addRange(0x2100,0x27FF,"symbols");
+addRange(0x2900,0x2BFF,"symbols");
+addRange(0x3000,0x303F,"punctuation");
+addRange(0x3040,0x30FF,"letters");
+addRange(0x3100,0x31FF,"letters");
+addRange(0x3200,0x33FF,"symbols");
+addRange(0x4E00,0x4EFF,"letters");
+addRange(0x1F300,0x1F6FF,"emoji");
+addRange(0x1F900,0x1F9FF,"emoji");
+addRange(0x1FA70,0x1FAFF,"emoji");
+let symbolPage=0;const symbolPageSize=500;
+function renderSymbols(){
+  const query=document.getElementById("symbolSearch").value.trim().toLowerCase();
+  const category=document.getElementById("symbolCategory").value;
+  const filtered=symbols.filter(item=>{
+    const hex=item.cp.toString(16).toLowerCase();
+    return(category==="all"||item.category===category)&&(!query||item.char.toLowerCase().includes(query)||hex.includes(query.replace(/^u\+/,"")));
+  });
+  const total=Math.max(1,Math.ceil(filtered.length/symbolPageSize));symbolPage=Math.min(symbolPage,total-1);
+  const grid=document.getElementById("symbolGrid");grid.innerHTML="";
+  filtered.slice(symbolPage*symbolPageSize,(symbolPage+1)*symbolPageSize).forEach(item=>{
+    const button=document.createElement("button");button.className="symbol";button.type="button";button.textContent=item.char;
+    button.title=`U+${item.cp.toString(16).toUpperCase()} · ${item.category}`;
+    button.onclick=()=>copyText(item.char);grid.appendChild(button);
+  });
+  document.getElementById("symbolPageLabel").textContent=`Trang ${symbolPage+1} / ${total} · ${filtered.length} ký tự`;
+  document.getElementById("symbolPrev").disabled=symbolPage===0;
+  document.getElementById("symbolNext").disabled=symbolPage>=total-1;
+}
+document.getElementById("symbolSearch").oninput=()=>{symbolPage=0;renderSymbols()};
+document.getElementById("symbolCategory").onchange=()=>{symbolPage=0;renderSymbols()};
+document.getElementById("symbolPrev").onclick=()=>{symbolPage=Math.max(0,symbolPage-1);renderSymbols()};
+document.getElementById("symbolNext").onclick=()=>{symbolPage++;renderSymbols()};
+
+/* Khởi tạo */
+renderTools();renderFontStudio();renderSymbols();displayWatch();displayTimer();loadVisitorCount();
+requestAnimationFrame(updateReveals);
+</script>
+</body>
+</html>
